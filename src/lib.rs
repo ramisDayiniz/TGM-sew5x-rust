@@ -3,12 +3,15 @@
 // ---------- 1. BASICS ----------
 pub fn greet(name: &str) -> String {
     // TODO: return "Hello, <name>!"
-    todo!()
+    return "Hallo, <name>"
 }
 
 pub fn sum(nums: &[i32]) -> i32 {
     // TODO: sum all elements using an iterator
-    todo!()
+    for (index, nums) in nums.iter().enumerate() {
+        println!("{}: {}", index, nums);
+    }
+
 }
 
 pub fn flip(b: bool) -> bool {
