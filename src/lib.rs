@@ -3,14 +3,16 @@
 // ---------- 1. BASICS ----------
 pub fn greet(name: &str) -> String {
     // TODO: return "Hello, <name>!"
-    return "Hallo, <name>"
+    return format!("Hello, {}!", name);
 }
 
 pub fn sum(nums: &[i32]) -> i32 {
     // TODO: sum all elements using an iterator
-    for (index, nums) in nums.iter().enumerate() {
-        println!("{}: {}", index, nums);
+    let mut total = 0;
+    for n in nums {
+        total += n;
     }
+    total
 
 }
 
@@ -130,10 +132,9 @@ pub fn even_squares(n: u32) -> Vec<u32> {
 }
 
 // ---------- 7. USING A CRATE (rand) ----------
+use rand::RngExt;
+
 pub fn roll_dice(sides: u8) -> u8 {
-    // TODO: return a value in 1..=sides using rand::Rng
-    // note: assume sides >= 1
-    let mut rng = rand::thread_rng();
-    rng.gen_range(1..=sides)
+    rand::rng().random_range(1..=sides)
 }
 
