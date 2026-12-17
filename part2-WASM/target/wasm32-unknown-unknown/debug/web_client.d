@@ -1,0 +1,1 @@
+C:\SEW\SEW5\rust\TGM-sew5x-rust\part2-WASM\target\wasm32-unknown-unknown\debug\web_client.wasm: C:\SEW\SEW5\rust\TGM-sew5x-rust\part2-WASM\game_core\src\lib.rs C:\SEW\SEW5\rust\TGM-sew5x-rust\part2-WASM\web_client\src\lib.rs

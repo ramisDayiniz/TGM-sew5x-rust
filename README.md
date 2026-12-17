@@ -1,9 +1,21 @@
 # Rust Übungen
 
-Ein kleines Rust-Projekt mit Übungen zu Basics, Ownership, Structs, Enums, Traits, Generics, Iteratoren und Fehlerbehandlung.
+Übungen mit Rust:
 
-Die Aufgaben stehen in `src/lib.rs` als `TODO`s.
+- **Part 1:** Basics, Ownership, Structs, Enums, Traits, Generics, Iteratoren und Fehlerbehandlung.
+- **Part 2:** Tiny Tetris als WASM-Webanwendung mit separater Spiel-Logik.
 
 ```bash
+# Part 1
+cd part1-basics
 cargo test
+
+# Part 2
+cd ../part2-WASM
+cargo test
+
+# WASM-App starten
+cd web_client
+trunk serve
+
 ```
