@@ -16,24 +16,24 @@ pub fn sum(nums: &[i32]) -> i32 {
 
 pub fn flip(b: bool) -> bool {
     // TODO: return the opposite boolean
-    todo!()
+    return !b
 }
 
 // ---------- 2. OWNERSHIP & BORROWING ----------
 pub fn take_ownership(s: String) -> usize {
     // TODO: return the length of s (taking ownership)
     // hint: no borrowing here; s moves in
-    todo!()
+    return s.len()
 }
 
 pub fn borrow_first_char(s: &str) -> Option<char> {
     // TODO: return the first char without taking ownership
-    todo!()
+    s.chars().next()
 }
 
 pub fn push_exclamation(s: &mut String) {
     // TODO: mutate s by appending a single '!' character
-    todo!()
+    s.push('!');
 }
 
 // ---------- 3. STRUCTS, ENUMS, METHODS ----------
@@ -46,7 +46,9 @@ pub struct Point {
 impl Point {
     pub fn distance_to(&self, other: &Point) -> f64 {
         // TODO: Euclidean distance
-        todo!()
+        let dx = other.x - self.x;
+        let dy = other.y - self.y;
+        return (dx * dx + dy * dy).sqrt()
     }
 
     pub fn origin() -> Self {
@@ -63,7 +65,10 @@ pub enum Shape {
 impl Shape {
     pub fn area(&self) -> f64 {
         // TODO: match on self, compute area
-        todo!()
+        match self {
+            Shape::Circle { radius, .. } => std::f64::consts::PI * radius * radius,
+            Shape::Rect { w, h, .. } => w * h,
+        }
     }
 }
 
@@ -87,27 +92,48 @@ impl Plottable for (f64, f64) {
 // Note the explicit lifetime tying the returned reference to the input slice.
 pub fn furthest_from_origin<T: Plottable>(items: &[T]) -> Option<&T> {
     // TODO: iterate, compute squared distance, track max, return reference
-    todo!()
+    let mut best: Option<&T> = None;
+    let mut best_dist = 0.0;
+
+    for item in items {
+        let dist = item.x() * item.x() + item.y() * item.y();
+        if dist > best_dist || best.is_none() {
+            best = Some(item);
+            best_dist = dist;
+        }
+    }
+
+    return best;
 }
 
 // ---------- 5. ERRORS & OPTION/RESULT ----------
 pub fn parse_port(s: &str) -> Result<u16, String> {
     // TODO: parse string into u16; map errors into a friendly String
     // hint: use s.parse::<u16>()
-    todo!()
+    match s.parse::<u16>() {
+        Ok(port) => Ok(port),
+        Err(_) => Err(format!("Ungültiger Port: '{}'", s)),
+    }
 }
 
 // ---------- 6. ITERATORS & CLOSURES ----------
 pub fn even_squares(n: u32) -> Vec<u32> {
     // TODO: all even numbers from 0..=n, squared, collected to Vec
     // hint: (0..=n).filter(...).map(...).collect()
-    todo!()
+    let mut result = Vec::new();
+    for x in 0..=n {
+        if x % 2 == 0 {
+            result.push(x * x);
+        }
+    }
+    result
 }
 
 // ---------- 7. USING A CRATE (rand) ----------
 pub fn roll_dice(sides: u8) -> u8 {
     // TODO: return a value in 1..=sides using rand::Rng
     // note: assume sides >= 1
-    todo!()
+    let mut rng = rand::thread_rng();
+    rng.gen_range(1..=sides)
 }
 
