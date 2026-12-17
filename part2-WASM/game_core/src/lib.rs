@@ -52,7 +52,28 @@ impl Piece {
         //      R180: (3-x, 3-y)
         //      R270: (y, 3-x)
         //  - Translate by (self.x, self.y)
-        unimplemented!()
+        let local: [(i32, i32); 4] = match self.kind {
+        PieceKind::I => [(0, 1), (1, 1), (2, 1), (3, 1)],
+        PieceKind::O => [(0, 0), (1, 0), (0, 1), (1, 1)],
+        PieceKind::T => [(1, 0), (0, 1), (1, 1), (2, 1)],
+        PieceKind::S => [(1, 0), (2, 0), (0, 1), (1, 1)],
+        PieceKind::Z => [(0, 0), (1, 0), (1, 1), (2, 1)],
+        PieceKind::J => [(0, 0), (0, 1), (1, 1), (2, 1)],
+        PieceKind::L => [(2, 0), (0, 1), (1, 1), (2, 1)],
+        };
+
+        let mut result = [(0, 0); 4];
+        for i in 0..4 {
+            let (x, y) = local[i];
+            let (rx, ry) = match self.rot {
+                Rot::R0   => (x, y),
+                Rot::R90  => (3 - y, x),
+                Rot::R180 => (3 - x, 3 - y),
+                Rot::R270 => (y, 3 - x),
+            };
+        result[i] = (rx + self.x, ry + self.y);
+        }
+        result  
     }
 }
 
@@ -117,7 +138,27 @@ impl Board {
         // TODO: true if any block is out of bounds (y<0 is allowed until lock) or hits Solid.
         // Treat y<0 as *allowed* (spawning above the board), but x bounds must hold.
         // Once y>=0, check cell occupancy.
-        unimplemented!()
+        let blocks = p.blocks();
+
+        for i in 0..4 {
+            let (x, y) = blocks[i];
+
+            if x < 0 || x >= W as i32 {
+                return true;
+            }
+
+            if y >= H as i32 {
+                return true;
+            }
+
+            if y >= 0 {
+                if self.cells[y as usize][x as usize] != Cell::Empty {
+                    return true;
+                }
+            }
+        }
+
+        false
     }
 
     pub fn move_side(&mut self, dx: i32) {
@@ -161,13 +202,60 @@ impl Board {
     fn lock_active(&mut self) {
         // TODO: convert active blocks into Solid cells if y>=0
         // Then clear complete lines, update score/lines, and spawn next piece.
-        unimplemented!()
+        
+        let blocks = self.active.blocks();
+        for i in 0..4 {
+            let (x, y) = blocks[i];
+
+            if y >= 0 && y < H as i32 && x >= 0 && x < W as i32 {
+                self.cells[y as usize][x as usize] = Cell::Solid(self.active.kind);
+            }
+        }
+
+        let cleared = self.clear_lines();
+        self.lines_cleared += cleared;
+
+        if cleared == 1 {
+            self.score += 100;
+        } else if cleared == 2 {
+            self.score += 300;
+        } else if cleared == 3 {
+            self.score += 500;
+        } else if cleared == 4 {
+            self.score += 800;
+        }
+
+        self.spawn_new_active();
     }
 
     pub fn clear_lines(&mut self) -> u32 {
-        // TODO: remove full rows; return how many were cleared.
-        // Strategy: collect rows to keep, then fill from bottom.
-        unimplemented!()
+        let mut cleared = 0;
+        let mut y = H as i32 - 1;
+
+        while y >= 0 {
+            let mut full = true;
+            for x in 0..W {
+                if self.cells[y as usize][x] == Cell::Empty {
+                    full = false;
+                    break;
+                }
+            }
+
+            if full {
+                let mut yy = y as usize;
+                while yy > 0 {
+                    self.cells[yy] = self.cells[yy - 1];
+                    yy -= 1;
+                }
+                self.cells[0] = [Cell::Empty; W];
+
+                cleared += 1;
+            } else {
+                y -= 1; 
+            }
+        }
+
+        cleared
     }
 }
 
